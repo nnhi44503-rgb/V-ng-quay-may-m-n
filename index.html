@@ -1,0 +1,3149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Dream – Lucky Wheel | Bánh Xe May Mắn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   1. RESET & BIẾN TOÀN CỤC
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+
+:root {
+  --blue: #B9D9F5;
+  --pink: #F6D4E5;
+  --purple: #DCCEF5;
+  --pearl: #FFFCFF;
+  --mist: #E7F2FC;
+  --blush: #FCEAF2;
+  --lav: #F0EAFB;
+  --ink-blue: #526E91;
+  --ink-purple: #665477;
+  --ink: #55546A;
+  --ink-soft: #8A87A6;
+  --line: rgba(180, 175, 215, 0.30);
+  --card: rgba(255, 253, 255, 0.72);
+  --shadow-lg: 0 18px 48px rgba(140, 145, 195, 0.20);
+  --shadow-md: 0 8px 26px rgba(140, 145, 195, 0.16);
+  --shadow-sm: 0 3px 12px rgba(140, 145, 195, 0.14);
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 800px at 6% -8%, #E7F2FC 0%, rgba(231,242,252,0) 60%),
+    radial-gradient(900px 700px at 105% 4%, #FCEAF2 0%, rgba(252,234,242,0) 55%),
+    radial-gradient(1100px 900px at 48% 118%, #F0EAFB 0%, rgba(240,234,251,0) 62%),
+    linear-gradient(165deg, #FFFCFF 0%, #F4F8FD 38%, #FBF1F8 68%, #F4EFFC 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: rgba(220,206,245,.6); color: #4a4763; }
+
+/* Thanh cuộn mảnh, thanh lịch */
+* { scrollbar-width: thin; scrollbar-color: rgba(190,180,225,.6) transparent; }
+*::-webkit-scrollbar { width: 7px; height: 7px; }
+*::-webkit-scrollbar-thumb { background: rgba(190,180,225,.6); border-radius: 99px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* ============================================================
+   2. LỚP TRANG TRÍ NỀN
+   ============================================================ */
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+body.no-decor .bg-decor { display: none; }
+
+.deco { position: absolute; opacity: .7; }
+.deco svg { display: block; width: 100%; height: 100%; }
+
+.butterfly { animation: flutter 14s ease-in-out infinite; transform-origin: 50% 50%; }
+.butterfly.b1 { width: 78px; height: 62px; top: 12%; left: 3%; animation-duration: 16s; }
+.butterfly.b2 { width: 54px; height: 43px; top: 62%; left: 6%; animation-duration: 20s; animation-delay: -4s; opacity: .5; }
+.butterfly.b3 { width: 62px; height: 50px; top: 20%; right: 5%; animation-duration: 18s; animation-delay: -8s; opacity: .55; }
+.butterfly.b4 { width: 44px; height: 35px; bottom: 9%; right: 8%; animation-duration: 22s; animation-delay: -2s; opacity: .45; }
+
+@keyframes flutter {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg) scale(1); }
+  25%      { transform: translate(26px, -20px) rotate(6deg) scale(1.05); }
+  50%      { transform: translate(6px, -40px) rotate(-3deg) scale(.96); }
+  75%      { transform: translate(-18px, -16px) rotate(5deg) scale(1.03); }
+}
+
+.windchime { top: -6px; left: 2%; width: 92px; height: 250px; animation: sway 9s ease-in-out infinite; transform-origin: 50% 0; opacity: .62; }
+.windchime.w2 { left: auto; right: 3%; width: 72px; height: 200px; animation-duration: 12s; animation-delay: -3s; opacity: .42; }
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+
+.dreamcatcher { bottom: -18px; left: 1%; width: 150px; height: 280px; opacity: .5; animation: sway 13s ease-in-out infinite; transform-origin: 50% 0; }
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50%      { transform: rotate(2deg); }
+}
+
+.lily { bottom: -14px; right: 2%; width: 190px; height: 230px; opacity: .5; }
+.tulip { bottom: -10px; left: 22%; width: 120px; height: 190px; opacity: .38; }
+.tulip.t2 { left: auto; right: 22%; width: 100px; height: 165px; opacity: .3; }
+
+/* Đốm sáng & ngôi sao lấp lánh */
+.sparkle {
+  position: absolute;
+  width: 14px; height: 14px;
+  animation: twinkle 5s ease-in-out infinite;
+  opacity: .55;
+}
+.sparkle svg { width: 100%; height: 100%; }
+@keyframes twinkle {
+  0%, 100% { opacity: .18; transform: scale(.7) rotate(0deg); }
+  50%      { opacity: .85; transform: scale(1) rotate(25deg); }
+}
+.sp1 { top: 18%; left: 14%; animation-delay: -1s; }
+.sp2 { top: 34%; right: 12%; animation-delay: -2.4s; width: 10px; height: 10px; }
+.sp3 { top: 72%; left: 18%; animation-delay: -3.6s; }
+.sp4 { top: 58%; right: 18%; animation-delay: -0.6s; width: 9px; height: 9px; }
+.sp5 { top: 8%; left: 46%; animation-delay: -4.2s; width: 11px; height: 11px; }
+.sp6 { bottom: 16%; right: 34%; animation-delay: -2s; width: 12px; height: 12px; }
+
+/* ============================================================
+   3. HEADER
+   ============================================================ */
+.site-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 26px 18px 4px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 18px 7px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.62);
+  border: 1px solid rgba(255,255,255,.92);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(10px);
+  font-size: 11.5px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink-purple);
+  font-weight: 600;
+}
+.brand svg { width: 20px; height: 20px; flex: none; }
+
+.site-title {
+  font-family: var(--serif);
+  font-size: clamp(30px, 5.2vw, 50px);
+  font-weight: 700;
+  letter-spacing: .03em;
+  margin: 14px 0 6px;
+  color: var(--ink-purple);
+  line-height: 1.15;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .site-title {
+    background: linear-gradient(100deg, #5E7BA3 0%, #8A6C9C 46%, #6E86AE 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+.site-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  letter-spacing: .04em;
+  margin: 0 0 2px;
+}
+.site-sub .dot { color: var(--pink); }
+
+/* ============================================================
+   4. BỐ CỤC CHÍNH
+   ============================================================ */
+.layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 22px 70px;
+  align-items: start;
+}
+
+/* ---------- Cột bánh xe ---------- */
+.wheel-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.wheel-box {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  transition: max-width .35s ease;
+}
+
+.wheel-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+
+.wheel-ring {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 4px rgba(255,255,255,.6),
+    0 0 38px rgba(196,178,240,.55),
+    0 16px 44px rgba(150,150,205,.26),
+    inset 0 0 26px rgba(255,255,255,.55);
+}
+
+.wheel-hub {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 17%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #FFFCFF 0%, #F6D4E5 52%, #DCCEF5 100%);
+  border: 3px solid rgba(255,255,255,.96);
+  box-shadow: 0 6px 18px rgba(150,140,200,.36), inset 0 2px 7px rgba(255,255,255,.9);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.wheel-pointer {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 8%;
+  aspect-ratio: 40 / 72;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 3px 8px rgba(170,120,180,.42));
+}
+.wheel-pointer svg { width: 100%; height: 100%; display: block; }
+
+/* Nút quay */
+.spin-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 48px;
+  border: none;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: #5A4E72;
+  cursor: pointer;
+  background: linear-gradient(100deg, #B9D9F5 0%, #F6D4E5 52%, #DCCEF5 100%);
+  box-shadow: 0 10px 26px rgba(170,150,215,.36), inset 0 1px 0 rgba(255,255,255,.85);
+  transition: transform .2s cubic-bezier(.2,.9,.3,1.4), box-shadow .25s, filter .25s;
+  overflow: hidden;
+}
+.spin-btn::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle, rgba(255,255,255,.75) 0%, rgba(255,255,255,0) 62%);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.spin-btn:hover:not(:disabled) { transform: translateY(-3px) scale(1.02); box-shadow: 0 16px 34px rgba(170,150,215,.46), inset 0 1px 0 rgba(255,255,255,.9); }
+.spin-btn:hover:not(:disabled)::after { opacity: .55; }
+.spin-btn:active:not(:disabled) { transform: translateY(-1px) scale(.99); }
+.spin-btn:disabled { cursor: not-allowed; filter: saturate(.65) brightness(1.04); opacity: .82; }
+.spin-btn .spin-icon { font-size: 15px; opacity: .8; }
+.spin-btn.is-spinning .spin-icon { animation: spinIcon .9s linear infinite; }
+@keyframes spinIcon { to { transform: rotate(360deg); } }
+
+/* Thanh công cụ nhỏ */
+.wheel-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.9);
+  background: rgba(255,255,255,.62);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-purple);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform .18s, box-shadow .2s, background .2s;
+}
+.chip-btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.92); box-shadow: var(--shadow-md); }
+.chip-btn:active { transform: translateY(0); }
+
+/* Phím tắt */
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  letter-spacing: .02em;
+  padding-top: 2px;
+}
+.shortcuts span { display: inline-flex; align-items: center; gap: 6px; }
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: rgba(255,255,255,.85);
+  border: 1px solid rgba(190,182,225,.5);
+  box-shadow: 0 1px 0 rgba(190,182,225,.5);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-purple);
+  text-align: center;
+  letter-spacing: .04em;
+}
+
+/* ============================================================
+   5. BẢNG ĐIỀU KHIỂN
+   ============================================================ */
+.panel {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(16px);
+  padding: 14px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+@media (min-width: 1001px) {
+  .panel { position: sticky; top: 18px; max-height: calc(100vh - 36px); overflow-y: auto; }
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: rgba(240,234,251,.65);
+  margin-bottom: 14px;
+  flex: none;
+}
+.tab {
+  border: none;
+  background: transparent;
+  border-radius: 12px;
+  padding: 9px 4px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background .2s, color .2s, box-shadow .2s;
+}
+.tab:hover { color: var(--ink-purple); }
+.tab.active {
+  background: #FFFCFF;
+  color: var(--ink-purple);
+  box-shadow: 0 3px 10px rgba(170,160,215,.22);
+}
+
+.tab-panel { display: none; animation: fadeUp .28s ease; }
+.tab-panel.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 2px 4px 12px;
+}
+.panel-head h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink-purple);
+  letter-spacing: .01em;
+}
+.badge {
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(185,217,245,.42);
+  border: 1px solid rgba(185,217,245,.7);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-blue);
+  white-space: nowrap;
+}
+
+/* Nút trong panel */
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 4px 12px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .16s, box-shadow .2s, background .2s, color .2s;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn-soft {
+  background: rgba(255,255,255,.78);
+  border-color: rgba(200,193,232,.5);
+  color: var(--ink-purple);
+  box-shadow: 0 2px 8px rgba(160,152,205,.1);
+}
+.btn-soft:hover { background: #FFFCFF; box-shadow: 0 5px 16px rgba(160,152,205,.2); transform: translateY(-1px); }
+.btn-primary {
+  background: linear-gradient(100deg, #B9D9F5, #F6D4E5 55%, #DCCEF5);
+  color: #53466B;
+  box-shadow: 0 6px 18px rgba(170,150,215,.32);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(170,150,215,.42); }
+.btn-danger { color: #B25C86; }
+.btn-danger:hover { background: rgba(252,234,242,.95); }
+
+/* Danh sách lựa chọn */
+.item-list {
+  list-style: none;
+  margin: 0 2px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 46vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.empty-row {
+  padding: 22px 14px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  background: rgba(255,255,255,.45);
+  border-radius: 14px;
+  border: 1px dashed rgba(200,193,232,.55);
+}
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 7px;
+  border-radius: 13px;
+  background: rgba(255,255,255,.62);
+  border: 1px solid rgba(255,255,255,.85);
+  transition: background .2s, box-shadow .2s, opacity .2s;
+}
+.item-row:hover { background: rgba(255,255,255,.92); box-shadow: var(--shadow-sm); }
+.item-row.dragging { opacity: .42; }
+.item-row.is-hidden { opacity: .55; }
+.item-row.is-hidden .item-input { text-decoration: line-through; }
+.item-row.drop-before { box-shadow: 0 -3px 0 0 var(--purple); }
+.item-row.drop-after { box-shadow: 0 3px 0 0 var(--purple); }
+
+.drag-handle {
+  flex: none;
+  cursor: grab;
+  color: #BDB8D6;
+  font-size: 12px;
+  letter-spacing: -2px;
+  line-height: 1;
+  user-select: none;
+  padding: 0 2px;
+  transition: color .2s;
+}
+.drag-handle:hover { color: var(--ink-purple); }
+.drag-handle:active { cursor: grabbing; }
+
+.swatch {
+  flex: none;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(180,175,215,.55), 0 2px 5px rgba(150,145,200,.22);
+  cursor: pointer;
+  padding: 0;
+  transition: transform .18s;
+}
+.swatch:hover { transform: scale(1.14); }
+
+.item-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 5px 3px;
+  outline: none;
+  border-radius: 8px;
+  transition: background .2s, box-shadow .2s;
+}
+.item-input:focus { background: rgba(255,255,255,.96); box-shadow: 0 0 0 2px rgba(185,217,245,.8); }
+
+.icon-btn {
+  flex: none;
+  width: 27px; height: 27px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #A29DBF;
+  cursor: pointer;
+  transition: background .18s, color .18s, transform .15s;
+}
+.icon-btn:hover { background: rgba(220,206,245,.55); color: var(--ink-purple); transform: scale(1.06); }
+.icon-btn.danger:hover { background: rgba(246,212,229,.8); color: #B25C86; }
+
+.hint {
+  margin: 11px 4px 0;
+  font-size: 11px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* Bảng màu nổi */
+.color-pop {
+  position: fixed;
+  z-index: 300;
+  width: 190px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #FFFCFF;
+  border: 1px solid rgba(255,255,255,.95);
+  box-shadow: 0 18px 44px rgba(140,130,190,.34);
+  animation: fadeUp .18s ease;
+}
+.color-pop[hidden] { display: none; }
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.color-chip {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 9px;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(180,175,215,.5);
+  cursor: pointer;
+  padding: 0;
+  transition: transform .15s, box-shadow .15s;
+}
+.color-chip:hover { transform: scale(1.16); box-shadow: 0 0 0 2px var(--purple); }
+.color-auto {
+  width: 100%;
+  padding: 7px;
+  border-radius: 10px;
+  border: 1px solid rgba(200,193,232,.6);
+  background: rgba(240,234,251,.7);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-purple);
+  cursor: pointer;
+}
+.color-auto:hover { background: rgba(240,234,251,1); }
+
+/* Cài đặt */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 6px;
+  border-bottom: 1px solid rgba(200,193,232,.22);
+}
+.setting-row:last-child { border-bottom: none; }
+.setting-row label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  flex: 1;
+  min-width: 0;
+}
+.setting-row .val {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-blue);
+  white-space: nowrap;
+  min-width: 52px;
+  text-align: right;
+}
+
+select.sel {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-purple);
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(200,193,232,.6);
+  background: rgba(255,255,255,.86);
+  cursor: pointer;
+  outline: none;
+  transition: box-shadow .2s, border-color .2s;
+}
+select.sel:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(220,206,245,.5); }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 132px;
+  height: 5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--blue), var(--pink), var(--purple));
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 17px; height: 17px;
+  border-radius: 50%;
+  background: #FFFCFF;
+  border: 2px solid var(--purple);
+  box-shadow: 0 2px 7px rgba(160,140,210,.45);
+  cursor: pointer;
+  transition: transform .15s;
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.16); }
+input[type="range"]::-moz-range-thumb {
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: #FFFCFF;
+  border: 2px solid var(--purple);
+  box-shadow: 0 2px 7px rgba(160,140,210,.45);
+  cursor: pointer;
+}
+
+/* Công tắc */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 42px; height: 24px;
+  flex: none;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch .slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: rgba(200,193,232,.5);
+  transition: background .25s;
+  cursor: pointer;
+}
+.switch .slider::before {
+  content: '';
+  position: absolute;
+  width: 18px; height: 18px;
+  left: 3px; top: 3px;
+  border-radius: 50%;
+  background: #FFFCFF;
+  box-shadow: 0 2px 5px rgba(140,130,190,.34);
+  transition: transform .25s cubic-bezier(.3,.9,.4,1.3);
+}
+.switch input:checked + .slider { background: linear-gradient(90deg, var(--blue), var(--purple)); }
+.switch input:checked + .slider::before { transform: translateX(18px); }
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 6px;
+  font-size: 12.5px;
+  color: var(--ink);
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+/* Lịch sử */
+.history-list {
+  list-style: none;
+  margin: 0 2px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 52vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 13px;
+  background: rgba(255,255,255,.62);
+  border: 1px solid rgba(255,255,255,.85);
+  font-size: 12.5px;
+  transition: background .2s;
+}
+.history-row:hover { background: rgba(255,255,255,.94); }
+.h-index {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  letter-spacing: .03em;
+}
+.h-text {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--ink-purple);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.h-time {
+  flex: none;
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* Danh sách bánh xe */
+.wheel-list {
+  list-style: none;
+  margin: 0 2px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wheel-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 15px;
+  background: rgba(255,255,255,.62);
+  border: 1px solid rgba(255,255,255,.85);
+  transition: background .2s, box-shadow .2s;
+}
+.wheel-row:hover { background: rgba(255,255,255,.94); }
+.wheel-row.active {
+  background: linear-gradient(100deg, rgba(185,217,245,.5), rgba(246,212,229,.5));
+  border-color: rgba(220,206,245,.9);
+  box-shadow: 0 5px 16px rgba(170,150,215,.2);
+}
+.wheel-dot {
+  flex: none;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--pink));
+  box-shadow: 0 0 0 3px rgba(255,255,255,.7);
+}
+.wheel-info { flex: 1; min-width: 0; }
+.wheel-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-purple);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wheel-meta { font-size: 10.5px; color: var(--ink-soft); margin-top: 2px; }
+.wheel-actions { display: flex; gap: 2px; flex: none; }
+
+.data-section {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(200,193,232,.25);
+}
+.data-section h4 {
+  margin: 0 4px 10px;
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-purple);
+}
+
+/* ============================================================
+   6. MODAL
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 42%, rgba(235,228,252,.62), rgba(180,185,225,.58));
+  backdrop-filter: blur(7px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility .3s;
+}
+.modal-overlay.open { opacity: 1; visibility: visible; }
+
+.modal-card {
+  position: relative;
+  width: min(500px, 100%);
+  padding: 34px 30px 28px;
+  border-radius: 30px;
+  background: linear-gradient(160deg, #FFFCFF 0%, #F8F3FD 48%, #FDF2F8 100%);
+  border: 1px solid rgba(255,255,255,.96);
+  box-shadow: 0 32px 84px rgba(120,120,185,.30), inset 0 1px 0 rgba(255,255,255,.95);
+  text-align: center;
+  transform: scale(.88) translateY(18px);
+  transition: transform .42s cubic-bezier(.2,.9,.3,1.25);
+}
+.modal-overlay.open .modal-card { transform: scale(1) translateY(0); }
+
+.modal-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink-purple);
+}
+.modal-card p {
+  margin: 0 0 16px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+/* Modal kết quả */
+.result-card { padding: 42px 32px 30px; }
+.result-badge {
+  display: inline-block;
+  padding: 6px 20px;
+  border-radius: 999px;
+  background: rgba(220,206,245,.55);
+  border: 1px solid rgba(255,255,255,.9);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  color: var(--ink-purple);
+  margin-bottom: 22px;
+}
+.result-text {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(26px, 7vw, 46px);
+  line-height: 1.22;
+  color: var(--ink-purple);
+  margin: 0 0 28px;
+  word-break: break-word;
+  animation: popIn .5s cubic-bezier(.2,.9,.3,1.4) both;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .result-text {
+    background: linear-gradient(100deg, #5E7BA3 0%, #8A6C9C 50%, #6E86AE 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(.72); }
+  60%  { opacity: 1; transform: scale(1.07); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.result-actions .btn { padding: 11px 22px; font-size: 13px; }
+
+/* Cánh hoa */
+.petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 30px;
+  z-index: 1;
+}
+.petal {
+  position: absolute;
+  top: -8%;
+  line-height: 1;
+  opacity: 0;
+  animation: petalFall linear forwards;
+  will-change: transform, opacity;
+}
+@keyframes petalFall {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  12%  { opacity: .95; }
+  100% { transform: translateY(560px) rotate(400deg); opacity: 0; }
+}
+
+/* Textarea hàng loạt */
+.modal-card textarea {
+  width: 100%;
+  min-height: 240px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(200,193,232,.6);
+  background: rgba(255,255,255,.85);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--ink);
+  resize: vertical;
+  outline: none;
+  transition: box-shadow .2s, border-color .2s;
+}
+.modal-card textarea:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(220,206,245,.5); }
+.modal-card .modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ============================================================
+   7. TOAST
+   ============================================================ */
+.toast-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  pointer-events: none;
+  padding: 0 16px;
+}
+.toast {
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: rgba(255,253,255,.94);
+  border: 1px solid rgba(255,255,255,.98);
+  box-shadow: 0 10px 30px rgba(140,130,190,.30);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-purple);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(14px) scale(.96);
+  transition: opacity .28s ease, transform .28s cubic-bezier(.2,.9,.3,1.3);
+  text-align: center;
+  max-width: 92vw;
+}
+.toast.show { opacity: 1; transform: translateY(0) scale(1); }
+.toast.toast-error { color: #A8537C; background: rgba(253,244,249,.96); }
+
+/* ============================================================
+   8. RESPONSIVE
+   ============================================================ */
+@media (max-width: 1080px) {
+  .layout { gap: 22px; padding: 14px 16px 60px; }
+}
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    max-width: 680px;
+  }
+  .panel { position: static; max-height: none; overflow: visible; }
+  .item-list { max-height: none; }
+  .history-list { max-height: none; }
+  .wheel-box { max-width: min(560px, 92vw); }
+  .windchime, .dreamcatcher, .lily, .tulip { opacity: .22; }
+}
+@media (max-width: 560px) {
+  .site-header { padding: 18px 12px 0; }
+  .site-title { margin: 10px 0 4px; }
+  .site-sub { font-size: 13px; }
+  .layout { padding: 12px 12px 56px; gap: 18px; }
+  .spin-btn { padding: 14px 40px; font-size: 15px; width: 100%; max-width: 320px; justify-content: center; }
+  .panel { border-radius: 22px; padding: 12px 10px 16px; }
+  .tab { font-size: 11px; padding: 8px 2px; }
+  .wheel-toolbar { gap: 7px; }
+  .chip-btn { font-size: 11.5px; padding: 7px 13px; }
+  .shortcuts { font-size: 10.5px; gap: 6px 11px; }
+  .setting-row { flex-wrap: wrap; gap: 8px; }
+  .setting-row input[type="range"] { width: 100%; }
+  .result-card { padding: 34px 22px 24px; }
+  .result-actions .btn { padding: 10px 16px; font-size: 12px; }
+  .modal-card { padding: 26px 20px 22px; border-radius: 24px; }
+  .deco.butterfly { display: none; }
+}
+
+/* ============================================================
+   9. TIỆN ÍCH
+   ============================================================ */
+.hidden { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     TRANG TRÍ NỀN
+     ============================================================ -->
+<div class="bg-decor" aria-hidden="true">
+
+  <!-- Bướm 1 -->
+  <div class="deco butterfly b1">
+    <svg viewBox="0 0 100 82">
+      <defs>
+        <linearGradient id="bfgA" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F6D4E5"/><stop offset="100%" stop-color="#DCCEF5"/>
+        </linearGradient>
+        <linearGradient id="bfgB" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#B9D9F5"/><stop offset="100%" stop-color="#DCCEF5"/>
+        </linearGradient>
+      </defs>
+      <g transform="translate(50,41)">
+        <ellipse cx="-19" cy="-14" rx="19" ry="14" transform="rotate(-26 -19 -14)" fill="url(#bfgA)" opacity=".85"/>
+        <ellipse cx="19"  cy="-14" rx="19" ry="14" transform="rotate(26 19 -14)"  fill="url(#bfgB)" opacity=".85"/>
+        <ellipse cx="-14" cy="15"  rx="13" ry="11" transform="rotate(22 -14 15)"  fill="url(#bfgB)" opacity=".68"/>
+        <ellipse cx="14"  cy="15"  rx="13" ry="11" transform="rotate(-22 14 15)" fill="url(#bfgA)" opacity=".68"/>
+        <ellipse cx="0" cy="1" rx="2.6" ry="17" fill="#665477" opacity=".38"/>
+        <path d="M-1 -14 C-5 -22 -9 -25 -12 -26" stroke="#665477" stroke-width="1.4" fill="none" opacity=".35" stroke-linecap="round"/>
+        <path d="M1 -14 C5 -22 9 -25 12 -26" stroke="#665477" stroke-width="1.4" fill="none" opacity=".35" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Bướm 2 -->
+  <div class="deco butterfly b2">
+    <svg viewBox="0 0 100 82">
+      <g transform="translate(50,41)">
+        <ellipse cx="-18" cy="-13" rx="18" ry="13" transform="rotate(-26 -18 -13)" fill="#F6D4E5" opacity=".8"/>
+        <ellipse cx="18" cy="-13" rx="18" ry="13" transform="rotate(26 18 -13)" fill="#DCCEF5" opacity=".8"/>
+        <ellipse cx="-13" cy="14" rx="12" ry="10" transform="rotate(22 -13 14)" fill="#DCCEF5" opacity=".6"/>
+        <ellipse cx="13" cy="14" rx="12" ry="10" transform="rotate(-22 13 14)" fill="#F6D4E5" opacity=".6"/>
+        <ellipse cx="0" cy="1" rx="2.4" ry="16" fill="#665477" opacity=".34"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Bướm 3 -->
+  <div class="deco butterfly b3">
+    <svg viewBox="0 0 100 82">
+      <g transform="translate(50,41)">
+        <ellipse cx="-19" cy="-14" rx="19" ry="14" transform="rotate(-26 -19 -14)" fill="#B9D9F5" opacity=".8"/>
+        <ellipse cx="19" cy="-14" rx="19" ry="14" transform="rotate(26 19 -14)" fill="#F6D4E5" opacity=".8"/>
+        <ellipse cx="-14" cy="15" rx="13" ry="11" transform="rotate(22 -14 15)" fill="#F6D4E5" opacity=".6"/>
+        <ellipse cx="14" cy="15" rx="13" ry="11" transform="rotate(-22 14 15)" fill="#B9D9F5" opacity=".6"/>
+        <ellipse cx="0" cy="1" rx="2.6" ry="17" fill="#665477" opacity=".34"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Bướm 4 -->
+  <div class="deco butterfly b4">
+    <svg viewBox="0 0 100 82">
+      <g transform="translate(50,41)">
+        <ellipse cx="-18" cy="-13" rx="18" ry="13" transform="rotate(-26 -18 -13)" fill="#DCCEF5" opacity=".8"/>
+        <ellipse cx="18" cy="-13" rx="18" ry="13" transform="rotate(26 18 -13)" fill="#B9D9F5" opacity=".8"/>
+        <ellipse cx="-13" cy="14" rx="12" ry="10" transform="rotate(22 -13 14)" fill="#B9D9F5" opacity=".6"/>
+        <ellipse cx="13" cy="14" rx="12" ry="10" transform="rotate(-22 13 14)" fill="#DCCEF5" opacity=".6"/>
+        <ellipse cx="0" cy="1" rx="2.4" ry="16" fill="#665477" opacity=".32"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Chuông gió 1 -->
+  <div class="deco windchime">
+    <svg viewBox="0 0 92 250">
+      <line x1="46" y1="0" x2="46" y2="34" stroke="#CFC6EE" stroke-width="1.5"/>
+      <circle cx="46" cy="42" r="8" fill="none" stroke="#DCCEF5" stroke-width="2"/>
+      <g stroke="#CFC6EE" stroke-width="1">
+        <line x1="18" y1="58" x2="18" y2="50"/>
+        <line x1="34" y1="72" x2="34" y2="56"/>
+        <line x1="46" y1="66" x2="46" y2="50"/>
+        <line x1="58" y1="74" x2="58" y2="56"/>
+        <line x1="74" y1="58" x2="74" y2="50"/>
+      </g>
+      <rect x="14" y="58" width="8" height="72" rx="4" fill="#F6D4E5" opacity=".72"/>
+      <rect x="30" y="72" width="8" height="94" rx="4" fill="#B9D9F5" opacity=".72"/>
+      <rect x="42" y="66" width="8" height="84" rx="4" fill="#DCCEF5" opacity=".72"/>
+      <rect x="54" y="74" width="8" height="88" rx="4" fill="#F6D4E5" opacity=".72"/>
+      <rect x="70" y="58" width="8" height="66" rx="4" fill="#B9D9F5" opacity=".72"/>
+      <circle cx="46" cy="168" r="9" fill="#FFFCFF" opacity=".85"/>
+      <path d="M42 176 L46 208 L50 176 Z" fill="#DCCEF5" opacity=".72"/>
+    </svg>
+  </div>
+
+  <!-- Chuông gió 2 -->
+  <div class="deco windchime w2">
+    <svg viewBox="0 0 92 250">
+      <line x1="46" y1="0" x2="46" y2="34" stroke="#CFC6EE" stroke-width="1.5"/>
+      <circle cx="46" cy="42" r="7" fill="none" stroke="#F6D4E5" stroke-width="2"/>
+      <rect x="18" y="56" width="7" height="62" rx="3.5" fill="#DCCEF5" opacity=".7"/>
+      <rect x="38" y="66" width="7" height="80" rx="3.5" fill="#F6D4E5" opacity=".7"/>
+      <rect x="58" y="56" width="7" height="70" rx="3.5" fill="#B9D9F5" opacity=".7"/>
+      <circle cx="46" cy="152" r="8" fill="#FFFCFF" opacity=".82"/>
+    </svg>
+  </div>
+
+  <!-- Vòng bắt giấc mơ -->
+  <div class="deco dreamcatcher">
+    <svg viewBox="0 0 150 280">
+      <circle cx="75" cy="76" r="56" fill="none" stroke="#DCCEF5" stroke-width="4.5"/>
+      <circle cx="75" cy="76" r="47" fill="none" stroke="#F6D4E5" stroke-width="2"/>
+      <g stroke="#C9BEE8" stroke-width="1.1" opacity=".8">
+        <line x1="75" y1="20" x2="75" y2="132"/>
+        <line x1="19" y1="76" x2="131" y2="76"/>
+        <line x1="36" y1="37" x2="114" y2="115"/>
+        <line x1="114" y1="37" x2="36" y2="115"/>
+        <circle cx="75" cy="76" r="24" fill="none"/>
+        <circle cx="75" cy="76" r="12" fill="none"/>
+      </g>
+      <g>
+        <path d="M75 132 C72 150, 77 166, 75 184 C84 168, 86 148, 75 132 Z" fill="#F6D4E5" opacity=".82"/>
+        <path d="M52 126 C48 142, 52 158, 50 174 C59 160, 61 142, 52 126 Z" fill="#B9D9F5" opacity=".72"/>
+        <path d="M98 126 C94 142, 98 158, 96 174 C105 160, 107 142, 98 126 Z" fill="#DCCEF5" opacity=".72"/>
+        <circle cx="75" cy="120" r="5" fill="#FFFCFF" opacity=".9"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Hoa linh lan -->
+  <div class="deco lily">
+    <svg viewBox="0 0 190 230">
+      <path d="M60 230 C50 170, 44 120, 30 80" stroke="#B7D6C6" stroke-width="2.6" fill="none"/>
+      <path d="M40 230 C62 190, 90 168, 130 158" stroke="#B7D6C6" stroke-width="2.2" fill="none"/>
+      <path d="M100 230 C118 198, 146 182, 178 176" stroke="#B7D6C6" stroke-width="2" fill="none"/>
+      <path d="M60 230 C74 200, 86 184, 100 174 C84 194, 72 212, 60 230 Z" fill="#CDE7DA" opacity=".65"/>
+      <path d="M120 230 C132 208, 148 196, 166 190 C148 204, 132 216, 120 230 Z" fill="#CDE7DA" opacity=".55"/>
+      <g fill="#FFFCFF" stroke="#E4E9F7" stroke-width="1.2">
+        <path d="M30 80 q-8 4 -8 13 q0 7 8 7 q8 0 8 -7 q0 -9 -8 -13 Z"/>
+        <path d="M40 108 q-7 4 -7 12 q0 6 7 6 q7 0 7 -6 q0 -8 -7 -12 Z"/>
+        <path d="M74 150 q-8 4 -8 13 q0 7 8 7 q8 0 8 -7 q0 -9 -8 -13 Z"/>
+        <path d="M108 176 q-7 4 -7 12 q0 6 7 6 q7 0 7 -6 q0 -8 -7 -12 Z"/>
+        <path d="M150 182 q-7 4 -7 12 q0 6 7 6 q7 0 7 -6 q0 -8 -7 -12 Z"/>
+      </g>
+      <g fill="#F6D4E5" opacity=".5">
+        <circle cx="30" cy="76" r="3"/>
+        <circle cx="74" cy="146" r="3"/>
+        <circle cx="150" cy="178" r="3"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Hoa tulip -->
+  <div class="deco tulip">
+    <svg viewBox="0 0 120 200">
+      <path d="M60 200 L60 112" stroke="#B7D6C6" stroke-width="3" stroke-linecap="round"/>
+      <path d="M60 158 C44 148, 32 162, 37 178 C48 172, 56 168, 60 158 Z" fill="#CDE7DA" opacity=".72"/>
+      <path d="M60 148 C76 138, 90 152, 85 170 C73 164, 64 158, 60 148 Z" fill="#CDE7DA" opacity=".65"/>
+      <path d="M60 112 C44 112, 36 92, 40 74 C44 86, 51 92, 60 92 C69 92, 76 86, 80 74 C84 92, 76 112, 60 112 Z" fill="#F6D4E5" opacity=".9"/>
+      <path d="M60 112 C49 106, 44 92, 47 78 C50 89, 55 96, 60 98 Z" fill="#FBE3EE" opacity=".85"/>
+      <path d="M60 112 C71 106, 76 92, 73 78 C70 89, 65 96, 60 98 Z" fill="#FBE3EE" opacity=".7"/>
+    </svg>
+  </div>
+  <div class="deco tulip t2">
+    <svg viewBox="0 0 120 200">
+      <path d="M60 200 L60 120" stroke="#B7D6C6" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M60 164 C46 156, 36 168, 40 182 C50 176, 57 172, 60 164 Z" fill="#CDE7DA" opacity=".7"/>
+      <path d="M60 120 C46 120, 39 101, 43 85 C47 96, 53 101, 60 101 C67 101, 73 96, 77 85 C81 101, 74 120, 60 120 Z" fill="#B9D9F5" opacity=".9"/>
+      <path d="M60 120 C50 114, 46 101, 49 89 C52 99, 56 105, 60 107 Z" fill="#DCEEFB" opacity=".85"/>
+    </svg>
+  </div>
+
+  <!-- Đốm sáng -->
+  <div class="sparkle sp1"><svg viewBox="0 0 24 24"><path d="M12 0 C13 8,16 11,24 12 C16 13,13 16,12 24 C11 16,8 13,0 12 C8 11,11 8,12 0 Z" fill="#FFFCFF"/></svg></div>
+  <div class="sparkle sp2"><svg viewBox="0 0 24 24"><path d="M12 0 C13 8,16 11,24 12 C16 13,13 16,12 24 C11 16,8 13,0 12 C8 11,11 8,12 0 Z" fill="#F6D4E5"/></svg></div>
+  <div class="sparkle sp3"><svg viewBox="0 0 24 24"><path d="M12 0 C13 8,16 11,24 12 C16 13,13 16,12 24 C11 16,8 13,0 12 C8 11,11 8,12 0 Z" fill="#B9D9F5"/></svg></div>
+  <div class="sparkle sp4"><svg viewBox="0 0 24 24"><path d="M12 0 C13 8,16 11,24 12 C16 13,13 16,12 24 C11 16,8 13,0 12 C8 11,11 8,12 0 Z" fill="#DCCEF5"/></svg></div>
+  <div class="sparkle sp5"><svg viewBox="0 0 24 24"><path d="M12 0 C13 8,16 11,24 12 C16 13,13 16,12 24 C11 16,8 13,0 12 C8 11,11 8,12 0 Z" fill="#FFFCFF"/></svg></div>
+  <div class="sparkle sp6"><svg viewBox="0 0 24 24"><path d="M12 0 C13 8,16 11,24 12 C16 13,13 16,12 24 C11 16,8 13,0 12 C8 11,11 8,12 0 Z" fill="#F6D4E5"/></svg></div>
+</div>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-header">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <defs>
+        <linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#B9D9F5"/><stop offset="50%" stop-color="#F6D4E5"/><stop offset="100%" stop-color="#DCCEF5"/>
+        </linearGradient>
+      </defs>
+      <circle cx="20" cy="20" r="17" fill="none" stroke="url(#logoG)" stroke-width="3.4"/>
+      <circle cx="20" cy="20" r="3.4" fill="#DCCEF5"/>
+      <g stroke="#C6BCEB" stroke-width="1.5">
+        <line x1="20" y1="20" x2="20" y2="4"/>
+        <line x1="20" y1="20" x2="34" y2="12"/>
+        <line x1="20" y1="20" x2="34" y2="28"/>
+        <line x1="20" y1="20" x2="20" y2="36"/>
+        <line x1="20" y1="20" x2="6" y2="28"/>
+        <line x1="20" y1="20" x2="6" y2="12"/>
+      </g>
+      <path d="M30 6 C33 3, 37 4, 36 7 C35 9, 32 9, 30 6 Z" fill="#F6D4E5"/>
+    </svg>
+    <span>Little Dream&nbsp;–&nbsp;Lucky Wheel</span>
+  </div>
+  <h1 class="site-title">BÁNH XE MAY MẮN</h1>
+  <p class="site-sub">Let the little magic begin <span class="dot">✧</span></p>
+</header>
+
+<!-- ============================================================
+     BỐ CỤC CHÍNH
+     ============================================================ -->
+<main class="layout">
+
+  <!-- ---------------- CỘT BÁNH XE ---------------- -->
+  <section class="wheel-col">
+
+    <div class="wheel-box" id="wheelBox">
+      <canvas id="wheelCanvas" class="wheel-canvas" aria-label="Bánh xe may mắn"></canvas>
+      <div class="wheel-ring"></div>
+
+      <div class="wheel-hub" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="58%" height="58%">
+          <path d="M12 1.6 L14.4 9.1 L22.4 9.1 L16 13.8 L18.4 21.6 L12 17 L5.6 21.6 L8 13.8 L1.6 9.1 L9.6 9.1 Z"
+                fill="#FFFCFF" opacity=".96"/>
+        </svg>
+      </div>
+
+      <div class="wheel-pointer" aria-hidden="true">
+        <svg viewBox="0 0 40 72">
+          <defs>
+            <linearGradient id="ptrG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F6D4E5"/>
+              <stop offset="100%" stop-color="#C8A5E3"/>
+            </linearGradient>
+          </defs>
+          <path d="M3 36 C3 33, 27 10, 33 6 C36.5 4, 38 6.5, 38 11 L38 61 C38 65.5, 36.5 68, 33 66 C27 62, 3 39, 3 36 Z"
+                fill="url(#ptrG)" stroke="#FFFCFF" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M8 36 C8 34.4, 28 14, 32.6 10.8" fill="none" stroke="#FFFCFF" stroke-width="1.4" opacity=".65" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <button class="spin-btn" id="spinBtn" type="button">
+      <span class="spin-icon">✦</span>
+      <span>BẮT ĐẦU</span>
+    </button>
+
+    <div class="wheel-toolbar">
+      <button class="chip-btn" id="resetBtn" type="button" title="Đặt lại bánh xe (R)">↺ Đặt lại</button>
+      <button class="chip-btn" id="hideLastBtn" type="button" title="Ẩn / hiện mục vừa chọn (S)">◌ Ẩn mục vừa chọn</button>
+      <button class="chip-btn" id="restoreBtn" type="button" title="Hiện lại tất cả các mục đã ẩn">◍ Hiện tất cả</button>
+    </div>
+
+    <div class="shortcuts">
+      <span><kbd>Space</kbd> Quay</span>
+      <span><kbd>R</kbd> Đặt lại</span>
+      <span><kbd>E</kbd> Sửa</span>
+      <span><kbd>S</kbd> Ẩn</span>
+      <span><kbd>X</kbd> Đóng</span>
+      <span><kbd>F</kbd> Toàn màn hình</span>
+    </div>
+  </section>
+
+  <!-- ---------------- BẢNG ĐIỀU KHIỂN ---------------- -->
+  <aside class="panel">
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="list" role="tab" type="button">Danh sách</button>
+      <button class="tab" data-tab="settings" role="tab" type="button">Cài đặt</button>
+      <button class="tab" data-tab="history" role="tab" type="button">Lịch sử</button>
+      <button class="tab" data-tab="wheels" role="tab" type="button">Bánh xe</button>
+    </div>
+
+    <!-- TAB: DANH SÁCH -->
+    <div class="tab-panel active" id="tab-list">
+      <div class="panel-head">
+        <h3>Danh sách lựa chọn</h3>
+        <span class="badge" id="itemCount">0 mục</span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-soft" id="addItemBtn" type="button">+ Thêm mục</button>
+        <button class="btn btn-soft" id="bulkBtn" type="button">Sửa hàng loạt</button>
+        <button class="btn btn-soft btn-danger" id="clearItemsBtn" type="button">Xóa hết</button>
+      </div>
+
+      <label class="switch-row">
+        <input type="checkbox" id="showHiddenChk">
+        <span>Hiện các mục đã ẩn</span>
+      </label>
+
+      <ul class="item-list" id="itemList"></ul>
+      <p class="hint">Kéo biểu tượng <strong>⋮⋮</strong> để sắp xếp lại. Nhấn vào ô màu để đổi màu cho mục.</p>
+    </div>
+
+    <!-- TAB: CÀI ĐẶT -->
+    <div class="tab-panel" id="tab-settings">
+      <div class="panel-head"><h3>Tùy chỉnh bánh xe</h3></div>
+
+      <div class="setting-row">
+        <label for="setPalette">Bảng màu</label>
+        <select class="sel" id="setPalette">
+          <option value="pastel">Pastel Dream</option>
+          <option value="ocean">Ocean Mist</option>
+          <option value="blush">Blush Petal</option>
+          <option value="lavender">Lavender Cloud</option>
+          <option value="mint">Mint Breeze</option>
+          <option value="cream">Cream Vanilla</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label for="setDuration">Thời gian quay</label>
+        <input type="range" id="setDuration" min="2000" max="12000" step="500" value="5000">
+        <span class="val" id="durationVal">5.0s</span>
+      </div>
+
+      <div class="setting-row">
+        <label for="setTurns">Số vòng quay</label>
+        <input type="range" id="setTurns" min="3" max="14" step="1" value="6">
+        <span class="val" id="turnsVal">6 vòng</span>
+      </div>
+
+      <div class="setting-row">
+        <label for="setScale">Kích thước bánh xe</label>
+        <input type="range" id="setScale" min="70" max="120" step="5" value="100">
+        <span class="val" id="scaleVal">100%</span>
+      </div>
+
+      <div class="setting-row">
+        <label for="setTextColor">Màu chữ trên bánh</label>
+        <select class="sel" id="setTextColor">
+          <option value="#526E91">Xanh đậm</option>
+          <option value="#665477">Tím than</option>
+          <option value="#8A6C9C">Tím mộng mơ</option>
+          <option value="#FFFCFF">Trắng ngọc trai</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label for="setSound">Âm thanh</label>
+        <span class="switch">
+          <input type="checkbox" id="setSound" checked>
+          <span class="slider"></span>
+        </span>
+      </div>
+
+      <div class="setting-row">
+        <label for="setConfetti">Hiệu ứng pháo sáng / cánh hoa</label>
+        <span class="switch">
+          <input type="checkbox" id="setConfetti" checked>
+          <span class="slider"></span>
+        </span>
+      </div>
+
+      <div class="setting-row">
+        <label for="setDecor">Hiệu ứng trang trí nền</label>
+        <span class="switch">
+          <input type="checkbox" id="setDecor" checked>
+          <span class="slider"></span>
+        </span>
+      </div>
+
+      <div class="setting-row">
+        <label for="setNoRepeat">Chế độ không lặp lại</label>
+        <span class="switch">
+          <input type="checkbox" id="setNoRepeat">
+          <span class="slider"></span>
+        </span>
+      </div>
+
+      <p class="hint" style="margin-top:12px">Chế độ <strong>không lặp lại</strong>: mục trúng sẽ tự động được ẩn sau mỗi lượt quay. Khi tất cả đã chọn xong, nhấn <strong>“Hiện tất cả”</strong> để bắt đầu vòng mới.</p>
+    </div>
+
+    <!-- TAB: LỊCH SỬ -->
+    <div class="tab-panel" id="tab-history">
+      <div class="panel-head">
+        <h3>Lịch sử quay</h3>
+        <button class="btn btn-soft btn-danger" id="clearHistoryBtn" type="button">Xóa lịch sử</button>
+      </div>
+      <ul class="history-list" id="historyList"></ul>
+    </div>
+
+    <!-- TAB: BÁNH XE -->
+    <div class="tab-panel" id="tab-wheels">
+      <div class="panel-head">
+        <h3>Bánh xe của bạn</h3>
+        <button class="btn btn-soft" id="addWheelBtn" type="button">+ Tạo bánh xe</button>
+      </div>
+      <ul class="wheel-list" id="wheelList"></ul>
+
+      <div class="data-section">
+        <h4>Dữ liệu</h4>
+        <div class="btn-row" style="margin:0">
+          <button class="btn btn-soft" id="exportBtn" type="button">Xuất JSON</button>
+          <button class="btn btn-soft" id="importBtn" type="button">Nhập JSON</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+        <p class="hint">Toàn bộ dữ liệu được lưu tự động trên trình duyệt. Hãy xuất JSON để sao lưu.</p>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- ============================================================
+     MODAL KẾT QUẢ
+     ============================================================ -->
+<div class="modal-overlay" id="resultOverlay" aria-hidden="true">
+  <div class="modal-card result-card" role="dialog" aria-modal="true" aria-labelledby="resultText">
+    <div class="petals" id="petals" aria-hidden="true"></div>
+    <div class="result-badge">✧ KẾT QUẢ MAY MẮN ✧</div>
+    <div class="result-text" id="resultText">—</div>
+    <div class="result-actions">
+      <button class="btn btn-primary" id="againBtn" type="button">Quay tiếp</button>
+      <button class="btn btn-soft" id="hideWinnerBtn" type="button">Ẩn mục này</button>
+      <button class="btn btn-soft" id="closeResultBtn" type="button">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODAL SỬA HÀNG LOẠT
+     ============================================================ -->
+<div class="modal-overlay" id="bulkOverlay" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <h3>Sửa danh sách</h3>
+    <p>Mỗi dòng là một lựa chọn trên bánh xe.</p>
+    <textarea id="bulkTextarea" spellcheck="false"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="bulkSave" type="button">Lưu</button>
+      <button class="btn btn-soft" id="bulkCancel" type="button">Hủy</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     BẢNG MÀU NỔI
+     ============================================================ -->
+<div class="color-pop" id="colorPop" hidden>
+  <div class="color-grid" id="colorGrid"></div>
+  <button class="color-auto" id="colorAuto" type="button">Tự động theo bảng màu</button>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+
+<script>
+/* ============================================================
+   LITTLE DREAM – LUCKY WHEEL
+   JavaScript thuần – không thư viện ngoài
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ==========================================================
+     A. HẰNG SỐ
+     ========================================================== */
+  const STORAGE_KEY = 'little-dream-lucky-wheel-v1';
+  const TAU = Math.PI * 2;
+
+  const PALETTES = {
+    pastel:   ['#B9D9F5', '#F6D4E5', '#DCCEF5', '#FFFCFF'],
+    ocean:    ['#B9D9F5', '#D6ECFA', '#E7F2FC', '#CFE8FA'],
+    blush:    ['#F6D4E5', '#FCEAF2', '#F2C7DD', '#FFEFF7'],
+    lavender: ['#DCCEF5', '#F0EAFB', '#C9BCEF', '#F4EEFF'],
+    mint:     ['#C9EFE3', '#DFF6EE', '#B9E5D8', '#EAFBF5'],
+    cream:    ['#FFF1E0', '#FFE8D6', '#FDF3E3', '#FFFBF4']
+  };
+
+  const COLOR_PRESETS = [
+    '#B9D9F5', '#F6D4E5', '#DCCEF5', '#FFFCFF',
+    '#E7F2FC', '#FCEAF2', '#F0EAFB', '#C9EFE3',
+    '#FDF3E3', '#FBD5C4', '#D9E8F7', '#EFE4FB'
+  ];
+
+  const DEFAULT_ITEMS = [
+    'Học Toán', 'Học Tiếng Anh', 'Học Tiếng Trung',
+    'Đọc sách', 'Nghỉ ngơi', 'Nghe nhạc', 'Vẽ tranh'
+  ];
+
+  const ICON_EYE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5 5.5 12 5.5 22.5 12 22.5 12 19 18.5 12 18.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>';
+  const ICON_EYE_OFF = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.9 9.9 0 0 1 12 6c7 0 10.5 6 10.5 6a17.6 17.6 0 0 1-3.3 4.1"/><path d="M6.6 7.5A17.4 17.4 0 0 0 1.5 12S5 18 12 18a9.8 9.8 0 0 0 4.2-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  const ICON_TRASH = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5h17"/><path d="M9 6.5V4.2a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2.3"/><path d="M18.5 6.5l-.9 12.6a2 2 0 0 1-2 1.9H8.4a2 2 0 0 1-2-1.9L5.5 6.5"/><path d="M10 11v5.5M14 11v5.5"/></svg>';
+
+  /* ==========================================================
+     B. TRẠNG THÁI
+     ========================================================== */
+  let state = null;
+
+  // Biến điều khiển vòng quay
+  let rotation = 0;          // radian, chiều kim đồng hồ
+  let spinning = false;
+  let lastWinnerId = null;
+  let lastTickTime = 0;
+  let lastTickIndex = -1;
+
+  // Kéo – thả
+  let dragId = null;
+
+  // Popover màu
+  let colorTargetId = null;
+
+  // Timer debounce
+  let saveTimer = null;
+  let drawTimer = null;
+  let resizeRaf = null;
+
+  /* ==========================================================
+     C. DOM
+     ========================================================== */
+  const el = {};
+
+  function cacheDom() {
+    const ids = [
+      'wheelBox', 'wheelCanvas', 'spinBtn', 'resetBtn', 'hideLastBtn', 'restoreBtn',
+      'itemCount', 'addItemBtn', 'bulkBtn', 'clearItemsBtn', 'showHiddenChk', 'itemList',
+      'setPalette', 'setDuration', 'durationVal', 'setTurns', 'turnsVal', 'setScale', 'scaleVal',
+      'setTextColor', 'setSound', 'setConfetti', 'setDecor', 'setNoRepeat',
+      'clearHistoryBtn', 'historyList', 'addWheelBtn', 'wheelList',
+      'exportBtn', 'importBtn', 'importFile',
+      'resultOverlay', 'resultText', 'petals', 'againBtn', 'hideWinnerBtn', 'closeResultBtn',
+      'bulkOverlay', 'bulkTextarea', 'bulkSave', 'bulkCancel',
+      'colorPop', 'colorGrid', 'colorAuto', 'toastWrap'
+    ];
+    ids.forEach(id => { el[id] = document.getElementById(id); });
+    el.tabs = Array.from(document.querySelectorAll('.tab'));
+    el.tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+  }
+
+  /* ==========================================================
+     D. TIỆN ÍCH
+     ========================================================== */
+  function uid() {
+    return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+  }
+
+  /** Số nguyên ngẫu nhiên trong [0, n) dùng crypto nếu có */
+  function randInt(n) {
+    if (n <= 0) return 0;
+    if (window.crypto && window.crypto.getRandomValues) {
+      const limit = Math.floor(0xFFFFFFFF / n) * n;
+      const buf = new Uint32Array(1);
+      let v;
+      do { window.crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit);
+      return v % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+  function formatTime(d) {
+    const p = n => String(n).padStart(2, '0');
+    return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()) +
+           ' · ' + p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear();
+  }
+
+  function debounce(fn, ms) {
+    let t;
+    return function () {
+      const args = arguments, ctx = this;
+      clearTimeout(t);
+      t = setTimeout(() => fn.apply(ctx, args), ms);
+    };
+  }
+
+  /* ==========================================================
+     E. DỮ LIỆU & LƯU TRỮ
+     ========================================================== */
+  function defaultSettings() {
+    return {
+      palette: 'pastel',
+      spinDuration: 5000,
+      turns: 6,
+      wheelScale: 100,
+      textColor: '#526E91',
+      sound: true,
+      confetti: true,
+      decor: true,
+      noRepeat: false
+    };
+  }
+
+  function createWheel(name, itemTexts) {
+    return {
+      id: uid(),
+      name: name || 'Bánh xe mới',
+      items: (itemTexts || []).map(t => ({ id: uid(), text: t, color: null, hidden: false })),
+      settings: defaultSettings(),
+      history: []
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.wheels) && parsed.wheels.length) {
+          sanitizeState(parsed);
+          return parsed;
+        }
+      }
+    } catch (err) {
+      console.warn('[LuckyWheel] Không đọc được dữ liệu cũ:', err);
+    }
+    const w = createWheel('Bánh xe học tập', DEFAULT_ITEMS);
+    return { wheels: [w], activeWheelId: w.id };
+  }
+
+  /** Chuẩn hoá state: bảo đảm mọi trường tồn tại */
+  function sanitizeState(s) {
+    s.wheels.forEach(w => {
+      if (!w.id) w.id = uid();
+      if (!Array.isArray(w.items)) w.items = [];
+      w.items.forEach(it => {
+        if (!it.id) it.id = uid();
+        if (typeof it.text !== 'string') it.text = String(it.text || '');
+        if (it.color !== null && typeof it.color !== 'string') it.color = null;
+        it.hidden = !!it.hidden;
+      });
+      if (!Array.isArray(w.history)) w.history = [];
+      w.history.forEach(h => { if (!h.id) h.id = uid(); });
+      w.settings = Object.assign(defaultSettings(), w.settings || {});
+      w.settings.spinDuration = clamp(Number(w.settings.spinDuration) || 5000, 1500, 15000);
+      w.settings.turns = clamp(Number(w.settings.turns) || 6, 2, 20);
+      w.settings.wheelScale = clamp(Number(w.settings.wheelScale) || 100, 60, 140);
+    });
+    if (!s.wheels.some(w => w.id === s.activeWheelId)) {
+      s.activeWheelId = s.wheels[0].id;
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {
+      console.warn('[LuckyWheel] Không lưu được dữ liệu:', err);
+    }
+  }
+  const saveDebounced = debounce(saveState, 260);
+
+  function getActiveWheel() {
+    let w = state.wheels.find(x => x.id === state.activeWheelId);
+    if (!w) { w = state.wheels[0]; state.activeWheelId = w.id; }
+    return w;
+  }
+
+  /** Các mục đang hiển thị trên bánh xe */
+  function visibleItems() {
+    return getActiveWheel().items.filter(it => !it.hidden && it.text.trim() !== '');
+  }
+
+  function paletteOf(wheel) {
+    return PALETTES[wheel.settings.palette] || PALETTES.pastel;
+  }
+
+  /** Màu của một mục (ưu tiên màu riêng, nếu không theo bảng màu) */
+  function colorOfItem(wheel, item) {
+    if (item.color) return item.color;
+    const palette = paletteOf(wheel);
+    const vis = wheel.items.filter(i => !i.hidden && i.text.trim() !== '');
+    const idx = vis.indexOf(item);
+    return palette[(idx >= 0 ? idx : 0) % palette.length];
+  }
+
+  /* ==========================================================
+     F. VẼ BÁNH XE
+     ========================================================== */
+  function drawWheel() {
+    const wheel = getActiveWheel();
+    const items = visibleItems();
+
+    const rect = el.wheelBox.getBoundingClientRect();
+    const size = Math.round(Math.min(rect.width, rect.height));
+    if (size < 60) return;   // chưa layout xong
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const canvas = el.wheelCanvas;
+
+    canvas.width = Math.round(size * dpr);
+    canvas.height = Math.round(size * dpr);
+
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+
+    const cx = size / 2;
+    const cy = size / 2;
+    const R = size * 0.45;
+
+    /* --- Không có mục nào --- */
+    if (items.length === 0) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, TAU);
+      ctx.fillStyle = '#F4F0FB';
+      ctx.fill();
+      ctx.setLineDash([8, 8]);
+      ctx.strokeStyle = 'rgba(190,180,225,.7)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#9A94B6';
+      ctx.font = '600 ' + (size * 0.042) + 'px "Be Vietnam Pro", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Chưa có mục nào', cx, cy);
+      return;
+    }
+
+    const n = items.length;
+    const delta = TAU / n;
+    const palette = paletteOf(wheel);
+
+    /* --- Vẽ các phần --- */
+    for (let i = 0; i < n; i++) {
+      const start = -Math.PI / 2 + i * delta;
+      const end = start + delta;
+      const color = items[i].color || palette[i % palette.length];
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R, start, end);
+      ctx.closePath();
+
+      ctx.fillStyle = color;
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255,255,255,.92)';
+      ctx.lineWidth = Math.max(1, size * 0.0032);
+      ctx.stroke();
+    }
+
+    /* --- Lớp ánh sáng tạo chiều sâu --- */
+    const grad = ctx.createRadialGradient(cx, cy, R * 0.08, cx, cy, R);
+    grad.addColorStop(0, 'rgba(255,255,255,.46)');
+    grad.addColorStop(0.42, 'rgba(255,255,255,.07)');
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, TAU);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    /* --- Vẽ chữ --- */
+    const textColor = wheel.settings.textColor || '#526E91';
+
+    for (let i = 0; i < n; i++) {
+      const mid = -Math.PI / 2 + (i + 0.5) * delta;
+
+      // Chuẩn hoá góc để xác định chữ có bị lộn ngược hay không
+      let m = mid % TAU;
+      if (m > Math.PI) m -= TAU;
+      if (m <= -Math.PI) m += TAU;
+      const flip = (m > Math.PI / 2 || m < -Math.PI / 2);
+
+      const label = items[i].text;
+
+      // --- Tính cỡ chữ phù hợp ---
+      let fs = Math.min(size * 0.045, R * delta * 0.62);
+      fs = clamp(fs, 8, 22);
+
+      const setFont = () => {
+        ctx.font = '600 ' + fs.toFixed(1) + 'px "Be Vietnam Pro", "Segoe UI", sans-serif';
+      };
+      setFont();
+
+      const computeAvail = () => {
+        const innerR = Math.min(R * 0.70, Math.max(R * 0.26, (fs * 1.15) / delta));
+        return { innerR, avail: Math.max(28, R * 0.94 - innerR) };
+      };
+
+      let { avail } = computeAvail();
+      let tw = ctx.measureText(label).width;
+
+      let guard = 0;
+      while (tw > avail && fs > 7.5 && guard++ < 8) {
+        fs = Math.max(7.5, fs * Math.max(0.55, avail / tw));
+        setFont();
+        ({ avail } = computeAvail());
+        tw = ctx.measureText(label).width;
+      }
+
+      let text = label;
+      if (tw > avail) text = truncateText(ctx, label, avail);
+
+      // --- Vẽ ---
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = textColor;
+      ctx.textBaseline = 'middle';
+
+      if (flip) {
+        ctx.rotate(mid + Math.PI);
+        ctx.textAlign = 'left';
+        ctx.fillText(text, -R * 0.94, 0);
+      } else {
+        ctx.rotate(mid);
+        ctx.textAlign = 'right';
+        ctx.fillText(text, R * 0.94, 0);
+      }
+      ctx.restore();
+    }
+
+    /* --- Viền ngoài mảnh --- */
+    ctx.beginPath();
+    ctx.arc(cx, cy, R - 1, 0, TAU);
+    ctx.strokeStyle = 'rgba(255,255,255,.95)';
+    ctx.lineWidth = Math.max(2, size * 0.006);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, R + 1, 0, TAU);
+    ctx.strokeStyle = 'rgba(214,203,242,.9)';
+    ctx.lineWidth = Math.max(1, size * 0.0025);
+    ctx.stroke();
+  }
+
+  /** Cắt bớt chuỗi kèm dấu … cho vừa chiều rộng */
+  function truncateText(ctx, text, maxWidth) {
+    if (ctx.measureText(text).width <= maxWidth) return text;
+    let s = text;
+    let guard = 0;
+    while (s.length > 1 && ctx.measureText(s + '…').width > maxWidth && guard++ < 200) {
+      s = s.slice(0, -1);
+    }
+    return s + '…';
+  }
+
+  const drawWheelDebounced = debounce(drawWheel, 60);
+
+  /** Áp dụng góc quay hiện tại lên canvas */
+  function applyRotation() {
+    el.wheelCanvas.style.transform = 'rotate(' + (rotation * 180 / Math.PI) + 'deg)';
+  }
+
+  /* ==========================================================
+     G. ÂM THANH (Web Audio – không cần tệp ngoài)
+     ========================================================== */
+  let audioCtx = null;
+
+  function getAudio() {
+    if (!audioCtx) {
+      try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      } catch (e) { return null; }
+    }
+    if (audioCtx.state === 'suspended') { audioCtx.resume().catch(() => {}); }
+    return audioCtx;
+  }
+
+  function beep(freq, dur, vol, type) {
+    const c = getAudio();
+    if (!c) return;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, c.currentTime);
+    gain.gain.setValueAtTime(0.0001, c.currentTime);
+    gain.gain.linearRampToValueAtTime(vol, c.currentTime + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start();
+    osc.stop(c.currentTime + dur + 0.03);
+  }
+
+  function playWin() {
+    const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+    notes.forEach((f, i) => setTimeout(() => beep(f, 0.55, 0.055, 'sine'), i * 105));
+    setTimeout(() => beep(1567.98, 0.8, 0.035, 'triangle'), notes.length * 105);
+  }
+
+  /* ==========================================================
+     H. QUAY BÁNH XE
+     ========================================================== */
+  function easeSpin(t) {
+    // Bắt đầu nhanh, giảm tốc dài và mượt
+    return 1 - Math.pow(1 - Math.pow(t, 1.06), 3);
+  }
+
+  /** Trả về chỉ số mục đang nằm dưới kim chỉ (góc 0 – bên phải) */
+  function sectorAtPointer(n) {
+    const delta = TAU / n;
+    let a = (-rotation) % TAU;
+    if (a < 0) a += TAU;
+    a = (a + Math.PI / 2) % TAU;
+    return Math.floor(a / delta) % n;
+  }
+
+  function spin() {
+    if (spinning) return;
+
+    const wheel = getActiveWheel();
+    const items = visibleItems();
+
+    if (items.length < 2) {
+      toast(items.length === 1
+        ? 'Chỉ còn 1 mục — hãy thêm mục mới hoặc hiện lại các mục đã ẩn.'
+        : 'Hãy thêm ít nhất 2 mục để quay.');
+      return;
+    }
+
+    spinning = true;
+    el.spinBtn.disabled = true;
+    el.spinBtn.classList.add('is-spinning');
+
+    /* --- Chọn người thắng ngẫu nhiên thực sự --- */
+    const winnerIdx = randInt(items.length);
+    const delta = TAU / items.length;
+
+    /* --- Tính góc đích chính xác ---
+       Mục i có tâm ở góc: -π/2 + (i + 0.5) * delta  (toạ độ vẽ)
+       Sau khi quay θ (chiều kim đồng hồ) tâm mục ở: -π/2 + (i+0.5)*delta + θ
+       Muốn tâm trùng với kim (góc 0) → θ ≡ π/2 - (i+0.5)*delta   (mod 2π)
+    */
+    const targetMod = Math.PI / 2 - (winnerIdx + 0.5) * delta;
+
+    let desired = targetMod % TAU;
+    if (desired < 0) desired += TAU;
+
+    let base = rotation % TAU;
+    if (base < 0) base += TAU;
+
+    let diff = desired - base;
+    if (diff < 0) diff += TAU;
+
+    const turns = clamp(Number(wheel.settings.turns) || 6, 2, 20);
+    const to = rotation + diff + turns * TAU;
+    const from = rotation;
+    const duration = clamp(Number(wheel.settings.spinDuration) || 5000, 1200, 20000);
+    const startTime = performance.now();
+
+    lastTickIndex = -1;
+    lastTickTime = 0;
+
+    function frame(now) {
+      const t = Math.min(1, (now - startTime) / duration);
+      rotation = from + (to - from) * easeSpin(t);
+      applyRotation();
+
+      /* --- Tiếng tích tắc khi lướt qua mục --- */
+      if (wheel.settings.sound) {
+        const idx = sectorAtPointer(items.length);
+        if (idx !== lastTickIndex) {
+          lastTickIndex = idx;
+          if (now - lastTickTime > 45) {
+            lastTickTime = now;
+            beep(1280, 0.032, 0.032, 'triangle');
+          }
+        }
+      }
+
+      if (t < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        rotation = to % TAU;
+        applyRotation();
+        finishSpin(wheel, items, winnerIdx);
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  function finishSpin(wheel, items, winnerIdx) {
+    spinning = false;
+    el.spinBtn.disabled = false;
+    el.spinBtn.classList.remove('is-spinning');
+
+    const winner = items[winnerIdx];
+    if (!winner) return;
+
+    lastWinnerId = winner.id;
+
+    /* --- Ghi lịch sử --- */
+    wheel.history.unshift({
+      id: uid(),
+      text: winner.text,
+      time: formatTime(new Date())
+    });
+    if (wheel.history.length > 300) wheel.history.length = 300;
+
+    /* --- Chế độ không lặp lại --- */
+    let allDone = false;
+    if (wheel.settings.noRepeat) {
+      winner.hidden = true;
+      drawWheel();
+      renderList();
+      updateItemCount();
+      if (visibleItems().length === 0) allDone = true;
+    }
+
+    saveState();
+    renderHistory();
+    showResult(winner.text);
+
+    if (wheel.settings.sound) playWin();
+    if (wheel.settings.confetti) spawnPetals();
+
+    if (allDone) {
+      setTimeout(() => toast('Đã hoàn thành một vòng! Nhấn “Hiện tất cả” để bắt đầu lại.'), 900);
+    }
+  }
+
+  /* ==========================================================
+     I. HIỂN THỊ KẾT QUẢ
+     ========================================================== */
+  function showResult(text) {
+    el.resultText.textContent = text;
+
+    const len = text.length;
+    el.resultText.style.fontSize =
+      len > 30 ? 'clamp(20px, 5vw, 32px)' :
+      len > 18 ? 'clamp(23px, 6vw, 38px)' :
+                 'clamp(26px, 7vw, 46px)';
+
+    updateHideWinnerLabel();
+
+    el.resultOverlay.classList.add('open');
+    el.resultOverlay.setAttribute('aria-hidden', 'false');
+
+    setTimeout(() => { try { el.closeResultBtn.focus(); } catch (e) {} }, 320);
+  }
+
+  function closeResult() {
+    el.resultOverlay.classList.remove('open');
+    el.resultOverlay.setAttribute('aria-hidden', 'true');
+  }
+
+  function updateHideWinnerLabel() {
+    const wheel = getActiveWheel();
+    const item = wheel.items.find(i => i.id === lastWinnerId);
+    if (!item) {
+      el.hideWinnerBtn.textContent = 'Ẩn mục này';
+      el.hideWinnerBtn.disabled = true;
+      return;
+    }
+    el.hideWinnerBtn.disabled = false;
+    el.hideWinnerBtn.textContent = item.hidden ? 'Hiện mục này' : 'Ẩn mục này';
+  }
+
+  function spawnPetals() {
+    const container = el.petals;
+    if (!container) return;
+    const shapes = ['✿', '❀', '✧', '✦', '❁', '✽'];
+    const colors = ['#F6D4E5', '#B9D9F5', '#DCCEF5', '#FFFCFF', '#F9C6DE', '#C9B6EE'];
+
+    for (let i = 0; i < 26; i++) {
+      const p = document.createElement('span');
+      p.className = 'petal';
+      p.textContent = shapes[randInt(shapes.length)];
+      p.style.left = (Math.random() * 100).toFixed(1) + '%';
+      p.style.color = colors[randInt(colors.length)];
+      p.style.fontSize = (10 + Math.random() * 16).toFixed(1) + 'px';
+      p.style.animationDuration = (1.6 + Math.random() * 1.8).toFixed(2) + 's';
+      p.style.animationDelay = (Math.random() * 0.7).toFixed(2) + 's';
+      container.appendChild(p);
+      setTimeout(() => { if (p.parentNode) p.parentNode.removeChild(p); }, 4000);
+    }
+  }
+
+  /* ==========================================================
+     J. TOAST
+     ========================================================== */
+  function toast(msg, type) {
+    const t = document.createElement('div');
+    t.className = 'toast' + (type ? ' toast-' + type : '');
+    t.textContent = msg;
+    el.toastWrap.appendChild(t);
+    requestAnimationFrame(() => t.classList.add('show'));
+    setTimeout(() => {
+      t.classList.remove('show');
+      setTimeout(() => { if (t.parentNode) t.parentNode.removeChild(t); }, 320);
+    }, 2500);
+  }
+
+  /* ==========================================================
+     K. RENDER DANH SÁCH MỤC
+     ========================================================== */
+  function renderList() {
+    const wheel = getActiveWheel();
+    const showHidden = el.showHiddenChk.checked;
+    const items = wheel.items.filter(it => showHidden || !it.hidden);
+
+    el.itemList.innerHTML = '';
+
+    if (!items.length) {
+      const li = document.createElement('li');
+      li.className = 'empty-row';
+      li.textContent = wheel.items.length
+        ? 'Tất cả các mục đang bị ẩn.'
+        : 'Chưa có mục nào. Nhấn “+ Thêm mục” để bắt đầu.';
+      el.itemList.appendChild(li);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+
+    items.forEach(item => {
+      const li = document.createElement('li');
+      li.className = 'item-row' + (item.hidden ? ' is-hidden' : '');
+      li.draggable = true;
+      li.dataset.id = item.id;
+
+      /* Tay nắm kéo */
+      const handle = document.createElement('span');
+      handle.className = 'drag-handle';
+      handle.textContent = '⋮⋮';
+      handle.title = 'Kéo để sắp xếp';
+
+      /* Ô màu */
+      const swatch = document.createElement('button');
+      swatch.type = 'button';
+      swatch.className = 'swatch';
+      swatch.title = 'Chọn màu cho mục';
+      swatch.dataset.id = item.id;
+      swatch.style.background = colorOfItem(wheel, item);
+
+      /* Ô nhập */
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'item-input';
+      input.value = item.text;
+      input.maxLength = 70;
+      input.dataset.id = item.id;
+      input.setAttribute('aria-label', 'Nội dung mục');
+
+      /* Nút ẩn/hiện */
+      const eye = document.createElement('button');
+      eye.type = 'button';
+      eye.className = 'icon-btn';
+      eye.dataset.action = 'toggle';
+      eye.dataset.id = item.id;
+      eye.title = item.hidden ? 'Hiện mục' : 'Ẩn mục';
+      eye.innerHTML = item.hidden ? ICON_EYE_OFF : ICON_EYE;
+
+      /* Nút xóa */
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'icon-btn danger';
+      del.dataset.action = 'delete';
+      del.dataset.id = item.id;
+      del.title = 'Xóa mục';
+      del.innerHTML = ICON_TRASH;
+
+      li.appendChild(handle);
+      li.appendChild(swatch);
+      li.appendChild(input);
+      li.appendChild(eye);
+      li.appendChild(del);
+      frag.appendChild(li);
+    });
+
+    el.itemList.appendChild(frag);
+  }
+
+  function updateItemCount() {
+    const wheel = getActiveWheel();
+    const vis = wheel.items.filter(i => !i.hidden && i.text.trim() !== '').length;
+    const total = wheel.items.length;
+    el.itemCount.textContent = (vis === total) ? (total + ' mục') : (vis + '/' + total + ' mục');
+  }
+
+  /* ==========================================================
+     L. RENDER LỊCH SỬ
+     ========================================================== */
+  function renderHistory() {
+    const wheel = getActiveWheel();
+    el.historyList.innerHTML = '';
+
+    if (!wheel.history.length) {
+      const li = document.createElement('li');
+      li.className = 'empty-row';
+      li.textContent = 'Chưa có lượt quay nào.';
+      el.historyList.appendChild(li);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    wheel.history.forEach((h, i) => {
+      const li = document.createElement('li');
+      li.className = 'history-row';
+
+      const idx = document.createElement('span');
+      idx.className = 'h-index';
+      idx.textContent = '#' + (wheel.history.length - i);
+
+      const txt = document.createElement('span');
+      txt.className = 'h-text';
+      txt.textContent = h.text;
+      txt.title = h.text;
+
+      const time = document.createElement('span');
+      time.className = 'h-time';
+      time.textContent = h.time;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'icon-btn danger';
+      btn.title = 'Xóa kết quả này';
+      btn.innerHTML = ICON_TRASH;
+      btn.addEventListener('click', () => {
+        const w = getActiveWheel();
+        const k = w.history.findIndex(x => x.id === h.id);
+        if (k >= 0) {
+          w.history.splice(k, 1);
+          saveState();
+          renderHistory();
+        }
+      });
+
+      li.appendChild(idx);
+      li.appendChild(txt);
+      li.appendChild(time);
+      li.appendChild(btn);
+      frag.appendChild(li);
+    });
+    el.historyList.appendChild(frag);
+  }
+
+  /* ==========================================================
+     M. RENDER DANH SÁCH BÁNH XE
+     ========================================================== */
+  function renderWheels() {
+    el.wheelList.innerHTML = '';
+    const frag = document.createDocumentFragment();
+
+    state.wheels.forEach(w => {
+      const li = document.createElement('li');
+      li.className = 'wheel-row' + (w.id === state.activeWheelId ? ' active' : '');
+
+      const dot = document.createElement('span');
+      dot.className = 'wheel-dot';
+
+      const info = document.createElement('div');
+      info.className = 'wheel-info';
+
+      const name = document.createElement('div');
+      name.className = 'wheel-name';
+      name.textContent = w.name;
+
+      const meta = document.createElement('div');
+      meta.className = 'wheel-meta';
+      const visCount = w.items.filter(i => !i.hidden && i.text.trim() !== '').length;
+      meta.textContent = visCount + ' mục · ' + w.history.length + ' lượt quay';
+
+      info.appendChild(name);
+      info.appendChild(meta);
+
+      const actions = document.createElement('div');
+      actions.className = 'wheel-actions';
+
+      /* Chọn */
+      const pick = document.createElement('button');
+      pick.type = 'button';
+      pick.className = 'icon-btn';
+      pick.title = 'Sử dụng bánh xe này';
+      pick.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5L20 6.5"/></svg>';
+      pick.addEventListener('click', () => {
+        if (state.activeWheelId === w.id) return;
+        state.activeWheelId = w.id;
+        rotation = 0;
+        applyRotation();
+        saveState();
+        renderAll();
+        drawWheel();
+        applyWheelScale();
+        applyDecorSetting();
+        toast('Đã chuyển sang: ' + w.name);
+      });
+
+      /* Đổi tên */
+      const rename = document.createElement('button');
+      rename.type = 'button';
+      rename.className = 'icon-btn';
+      rename.title = 'Đổi tên bánh xe';
+      rename.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M14.5 5.5l4 4"/></svg>';
+      rename.addEventListener('click', () => {
+        const nv = prompt('Tên bánh xe:', w.name);
+        if (nv === null) return;
+        const t = nv.trim();
+        if (!t) { toast('Tên không được để trống'); return; }
+        w.name = t.slice(0, 60);
+        saveState();
+        renderWheels();
+      });
+
+      /* Nhân bản */
+      const dup = document.createElement('button');
+      dup.type = 'button';
+      dup.className = 'icon-btn';
+      dup.title = 'Nhân bản bánh xe';
+      dup.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15V6.5A1.5 1.5 0 0 1 7 5h8.5"/></svg>';
+      dup.addEventListener('click', () => {
+        const copy = JSON.parse(JSON.stringify(w));
+        copy.id = uid();
+        copy.name = w.name + ' (bản sao)';
+        copy.items.forEach(it => { it.id = uid(); });
+        copy.history = [];
+        state.wheels.push(copy);
+        state.activeWheelId = copy.id;
+        rotation = 0;
+        applyRotation();
+        saveState();
+        renderAll();
+        drawWheel();
+        applyWheelScale();
+        toast('Đã nhân bản bánh xe');
+      });
+
+      /* Xóa */
+      const rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'icon-btn danger';
+      rm.title = 'Xóa bánh xe';
+      rm.innerHTML = ICON_TRASH;
+      rm.addEventListener('click', () => {
+        if (state.wheels.length <= 1) {
+          toast('Phải còn ít nhất một bánh xe');
+          return;
+        }
+        if (!confirm('Xóa bánh xe “' + w.name + '” và toàn bộ lịch sử của nó?')) return;
+        const k = state.wheels.findIndex(x => x.id === w.id);
+        state.wheels.splice(k, 1);
+        if (state.activeWheelId === w.id) {
+          state.activeWheelId = state.wheels[0].id;
+          rotation = 0;
+          applyRotation();
+        }
+        saveState();
+        renderAll();
+        drawWheel();
+        applyWheelScale();
+        applyDecorSetting();
+        toast('Đã xóa bánh xe');
+      });
+
+      actions.appendChild(pick);
+      actions.appendChild(rename);
+      actions.appendChild(dup);
+      actions.appendChild(rm);
+
+      li.appendChild(dot);
+      li.appendChild(info);
+      li.appendChild(actions);
+      frag.appendChild(li);
+    });
+
+    el.wheelList.appendChild(frag);
+  }
+
+  /* ==========================================================
+     N. ĐỒNG BỘ CÀI ĐẶT LÊN UI
+     ========================================================== */
+  function syncSettingsUI() {
+    const s = getActiveWheel().settings;
+
+    el.setPalette.value = s.palette;
+    el.setDuration.value = s.spinDuration;
+    el.durationVal.textContent = (s.spinDuration / 1000).toFixed(1) + 's';
+    el.setTurns.value = s.turns;
+    el.turnsVal.textContent = s.turns + ' vòng';
+    el.setScale.value = s.wheelScale;
+    el.scaleVal.textContent = s.wheelScale + '%';
+    el.setTextColor.value = s.textColor;
+    el.setSound.checked = !!s.sound;
+    el.setConfetti.checked = !!s.confetti;
+    el.setDecor.checked = !!s.decor;
+    el.setNoRepeat.checked = !!s.noRepeat;
+  }
+
+  function applyWheelScale() {
+    const s = getActiveWheel().settings;
+    el.wheelBox.style.maxWidth = (560 * s.wheelScale / 100).toFixed(0) + 'px';
+    requestAnimationFrame(() => { if (!spinning) drawWheel(); });
+  }
+
+  function applyDecorSetting() {
+    const s = getActiveWheel().settings;
+    document.body.classList.toggle('no-decor', !s.decor);
+  }
+
+  function renderAll() {
+    renderList();
+    renderHistory();
+    renderWheels();
+    syncSettingsUI();
+    updateItemCount();
+  }
+
+  /* ==========================================================
+     O. SỰ KIỆN – TABS
+     ========================================================== */
+  function bindTabs() {
+    el.tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.tab;
+        el.tabs.forEach(t => t.classList.toggle('active', t === tab));
+        el.tabPanels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + key));
+      });
+    });
+  }
+
+  function openTab(key) {
+    el.tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === key));
+    el.tabPanels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + key));
+  }
+
+  /* ==========================================================
+     P. SỰ KIỆN – DANH SÁCH MỤC
+     ========================================================== */
+  function bindListEvents() {
+    /* --- Nhập liệu --- */
+    el.itemList.addEventListener('input', e => {
+      const input = e.target.closest('.item-input');
+      if (!input) return;
+      const wheel = getActiveWheel();
+      const item = wheel.items.find(i => i.id === input.dataset.id);
+      if (!item) return;
+      item.text = input.value;
+      saveDebounced();
+      drawWheelDebounced();
+      updateItemCount();
+    });
+
+    /* --- Nút trong dòng + ô màu --- */
+    el.itemList.addEventListener('click', e => {
+      const swatch = e.target.closest('.swatch');
+      if (swatch) {
+        openColorPop(swatch);
+        return;
+      }
+
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+
+      const wheel = getActiveWheel();
+      const k = wheel.items.findIndex(i => i.id === btn.dataset.id);
+      if (k < 0) return;
+
+      if (btn.dataset.action === 'toggle') {
+        wheel.items[k].hidden = !wheel.items[k].hidden;
+      } else if (btn.dataset.action === 'delete') {
+        wheel.items.splice(k, 1);
+      }
+
+      saveState();
+      renderList();
+      updateItemCount();
+      drawWheel();
+      renderWheels();
+    });
+
+    /* --- Kéo thả sắp xếp --- */
+    el.itemList.addEventListener('dragstart', e => {
+      const row = e.target.closest('.item-row');
+      if (!row) return;
+      dragId = row.dataset.id;
+      row.classList.add('dragging');
+      try {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', dragId);
+      } catch (err) { /* một số trình duyệt chặn */ }
+    });
+
+    el.itemList.addEventListener('dragend', () => {
+      dragId = null;
+      clearDropMarks();
+      el.itemList.querySelectorAll('.dragging').forEach(r => r.classList.remove('dragging'));
+    });
+
+    el.itemList.addEventListener('dragover', e => {
+      if (!dragId) return;
+      e.preventDefault();
+      try { e.dataTransfer.dropEffect = 'move'; } catch (err) {}
+
+      const row = e.target.closest('.item-row');
+      if (!row || row.dataset.id === dragId) return;
+
+      const rect = row.getBoundingClientRect();
+      const before = e.clientY < rect.top + rect.height / 2;
+
+      clearDropMarks();
+      row.classList.add(before ? 'drop-before' : 'drop-after');
+    });
+
+    el.itemList.addEventListener('dragleave', e => {
+      const row = e.target.closest('.item-row');
+      if (row) row.classList.remove('drop-before', 'drop-after');
+    });
+
+    el.itemList.addEventListener('drop', e => {
+      if (!dragId) return;
+      e.preventDefault();
+
+      const row = e.target.closest('.item-row');
+      clearDropMarks();
+      if (!row || row.dataset.id === dragId) { dragId = null; return; }
+
+      const rect = row.getBoundingClientRect();
+      const before = e.clientY < rect.top + rect.height / 2;
+
+      const wheel = getActiveWheel();
+      const from = wheel.items.findIndex(i => i.id === dragId);
+      if (from < 0) { dragId = null; return; }
+
+      const [moved] = wheel.items.splice(from, 1);
+
+      let to = wheel.items.findIndex(i => i.id === row.dataset.id);
+      if (to < 0) to = wheel.items.length;
+      if (!before) to += 1;
+      to = clamp(to, 0, wheel.items.length);
+
+      wheel.items.splice(to, 0, moved);
+
+      dragId = null;
+      saveState();
+      renderList();
+      drawWheel();
+    });
+
+    function clearDropMarks() {
+      el.itemList.querySelectorAll('.drop-before,.drop-after')
+        .forEach(r => r.classList.remove('drop-before', 'drop-after'));
+    }
+
+    /* --- Hiện mục đã ẩn --- */
+    el.showHiddenChk.addEventListener('change', renderList);
+
+    /* --- Thêm mục --- */
+    el.addItemBtn.addEventListener('click', () => {
+      const wheel = getActiveWheel();
+      const item = { id: uid(), text: 'Mục mới', color: null, hidden: false };
+      wheel.items.push(item);
+      saveState();
+      renderList();
+      drawWheel();
+      updateItemCount();
+      renderWheels();
+
+      /* Focus vào ô nhập mới */
+      requestAnimationFrame(() => {
+        const inp = el.itemList.querySelector('.item-input[data-id="' + item.id + '"]');
+        if (inp) { inp.focus(); inp.select(); }
+      });
+    });
+
+    /* --- Xóa hết --- */
+    el.clearItemsBtn.addEventListener('click', () => {
+      const wheel = getActiveWheel();
+      if (!wheel.items.length) { toast('Danh sách đang trống'); return; }
+      if (!confirm('Xóa toàn bộ ' + wheel.items.length + ' mục trong bánh xe này?')) return;
+      wheel.items = [];
+      saveState();
+      renderList();
+      drawWheel();
+      updateItemCount();
+      renderWheels();
+      toast('Đã xóa toàn bộ mục');
+    });
+
+    /* --- Sửa hàng loạt --- */
+    el.bulkBtn.addEventListener('click', () => {
+      const wheel = getActiveWheel();
+      el.bulkTextarea.value = wheel.items
+        .filter(i => !i.hidden)
+        .map(i => i.text)
+        .join('\n');
+      openModal(el.bulkOverlay);
+      setTimeout(() => { try { el.bulkTextarea.focus(); } catch (e) {} }, 300);
+    });
+
+    el.bulkSave.addEventListener('click', () => {
+      const lines = el.bulkTextarea.value
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      if (!lines.length) {
+        toast('Danh sách không được để trống', 'error');
+        return;
+      }
+
+      const wheel = getActiveWheel();
+      const old = wheel.items.slice();
+
+      wheel.items = lines.map(text => {
+        const prev = old.find(o => o.text === text);
+        return { id: uid(), text, color: prev ? prev.color : null, hidden: false };
+      });
+
+      saveState();
+      closeModal(el.bulkOverlay);
+      renderList();
+      drawWheel();
+      updateItemCount();
+      renderWheels();
+      toast('Đã cập nhật danh sách (' + lines.length + ' mục)');
+    });
+
+    el.bulkCancel.addEventListener('click', () => closeModal(el.bulkOverlay));
+  }
+
+  /* ==========================================================
+     Q. POPOVER MÀU
+     ========================================================== */
+  function buildColorPopover() {
+    COLOR_PRESETS.forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'color-chip';
+      b.style.background = c;
+      b.title = c;
+      b.addEventListener('click', () => {
+        if (!colorTargetId) return;
+        const wheel = getActiveWheel();
+        const item = wheel.items.find(i => i.id === colorTargetId);
+        if (!item) return;
+        item.color = c;
+
+        const sw = el.itemList.querySelector('.swatch[data-id="' + colorTargetId + '"]');
+        if (sw) sw.style.background = c;
+
+        saveState();
+        drawWheel();
+        el.colorPop.hidden = true;
+      });
+      el.colorGrid.appendChild(b);
+    });
+
+    el.colorAuto.addEventListener('click', () => {
+      if (!colorTargetId) return;
+      const wheel = getActiveWheel();
+      const item = wheel.items.find(i => i.id === colorTargetId);
+      if (!item) return;
+      item.color = null;
+      saveState();
+      renderList();
+      drawWheel();
+      el.colorPop.hidden = true;
+    });
+
+    /* Đóng khi bấm ra ngoài */
+    document.addEventListener('click', e => {
+      if (el.colorPop.hidden) return;
+      if (el.colorPop.contains(e.target)) return;
+      if (e.target.closest('.swatch')) return;
+      el.colorPop.hidden = true;
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !el.colorPop.hidden) el.colorPop.hidden = true;
+    });
+  }
+
+  function openColorPop(anchor) {
+    colorTargetId = anchor.dataset.id;
+    el.colorPop.hidden = false;
+
+    const r = anchor.getBoundingClientRect();
+    const pw = 190, ph = 190;
+    let left = r.left;
+    if (left + pw > window.innerWidth - 12) left = window.innerWidth - pw - 12;
+    if (left < 12) left = 12;
+
+    let top = r.bottom + 8;
+    if (top + ph > window.innerHeight - 12) top = Math.max(12, r.top - ph - 8);
+
+    el.colorPop.style.left = left + 'px';
+    el.colorPop.style.top = top + 'px';
+  }
+
+  /* ==========================================================
+     R. SỰ KIỆN – CÀI ĐẶT
+     ========================================================== */
+  function bindSettingsEvents() {
+    const wheel = () => getActiveWheel();
+
+    el.setPalette.addEventListener('change', () => {
+      wheel().settings.palette = el.setPalette.value;
+      saveState();
+      drawWheel();
+      renderList();
+    });
+
+    el.setDuration.addEventListener('input', () => {
+      const v = Number(el.setDuration.value);
+      wheel().settings.spinDuration = v;
+      el.durationVal.textContent = (v / 1000).toFixed(1) + 's';
+      saveDebounced();
+    });
+
+    el.setTurns.addEventListener('input', () => {
+      const v = Number(el.setTurns.value);
+      wheel().settings.turns = v;
+      el.turnsVal.textContent = v + ' vòng';
+      saveDebounced();
+    });
+
+    el.setScale.addEventListener('input', () => {
+      const v = Number(el.setScale.value);
+      wheel().settings.wheelScale = v;
+      el.scaleVal.textContent = v + '%';
+      el.wheelBox.style.maxWidth = (560 * v / 100).toFixed(0) + 'px';
+      saveDebounced();
+      drawWheelDebounced();
+    });
+
+    el.setTextColor.addEventListener('change', () => {
+      wheel().settings.textColor = el.setTextColor.value;
+      saveState();
+      drawWheel();
+    });
+
+    el.setSound.addEventListener('change', () => {
+      wheel().settings.sound = el.setSound.checked;
+      saveState();
+      if (el.setSound.checked) beep(880, 0.14, 0.05, 'sine');
+    });
+
+    el.setConfetti.addEventListener('change', () => {
+      wheel().settings.confetti = el.setConfetti.checked;
+      saveState();
+    });
+
+    el.setDecor.addEventListener('change', () => {
+      wheel().settings.decor = el.setDecor.checked;
+      saveState();
+      applyDecorSetting();
+    });
+
+    el.setNoRepeat.addEventListener('change', () => {
+      wheel().settings.noRepeat = el.setNoRepeat.checked;
+      saveState();
+      toast(el.setNoRepeat.checked
+        ? 'Chế độ không lặp lại: BẬT'
+        : 'Chế độ không lặp lại: TẮT');
+    });
+  }
+
+  /* ==========================================================
+     S. SỰ KIỆN – NÚT CHÍNH
+     ========================================================== */
+  function bindMainEvents() {
+    /* Quay */
+    el.spinBtn.addEventListener('click', spin);
+
+    /* Đặt lại */
+    el.resetBtn.addEventListener('click', resetWheel);
+
+    /* Ẩn / hiện mục vừa chọn */
+    el.hideLastBtn.addEventListener('click', toggleLastWinner);
+
+    /* Hiện tất cả các mục đã ẩn */
+    el.restoreBtn.addEventListener('click', restoreAllHidden);
+
+    /* Modal kết quả */
+    el.againBtn.addEventListener('click', () => {
+      closeResult();
+      setTimeout(spin, 260);
+    });
+    el.closeResultBtn.addEventListener('click', closeResult);
+    el.hideWinnerBtn.addEventListener('click', () => {
+      toggleLastWinner();
+      updateHideWinnerLabel();
+    });
+    el.resultOverlay.addEventListener('click', e => {
+      if (e.target === el.resultOverlay) closeResult();
+    });
+
+    /* Modal hàng loạt */
+    el.bulkOverlay.addEventListener('click', e => {
+      if (e.target === el.bulkOverlay) closeModal(el.bulkOverlay);
+    });
+
+    /* Lịch sử */
+    el.clearHistoryBtn.addEventListener('click', () => {
+      const wheel = getActiveWheel();
+      if (!wheel.history.length) { toast('Lịch sử đang trống'); return; }
+      if (!confirm('Xóa toàn bộ lịch sử quay của bánh xe này?')) return;
+      wheel.history = [];
+      saveState();
+      renderHistory();
+      renderWheels();
+      toast('Đã xóa lịch sử');
+    });
+
+    /* Bánh xe mới */
+    el.addWheelBtn.addEventListener('click', () => {
+      const name = prompt('Tên bánh xe mới:', 'Bánh xe mới');
+      if (name === null) return;
+      const w = createWheel(name.trim() || 'Bánh xe mới', ['Mục 1', 'Mục 2', 'Mục 3', 'Mục 4']);
+      state.wheels.push(w);
+      state.activeWheelId = w.id;
+      rotation = 0;
+      applyRotation();
+      saveState();
+      renderAll();
+      drawWheel();
+      applyWheelScale();
+      applyDecorSetting();
+      toast('Đã tạo bánh xe mới');
+    });
+
+    /* Xuất JSON */
+    el.exportBtn.addEventListener('click', () => {
+      const data = JSON.stringify(state, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'lucky-wheel-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      toast('Đã xuất dữ liệu JSON');
+    });
+
+    /* Nhập JSON */
+    el.importBtn.addEventListener('click', () => el.importFile.click());
+
+    el.importFile.addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result));
+          if (!data || !Array.isArray(data.wheels) || !data.wheels.length) {
+            throw new Error('Cấu trúc không hợp lệ');
+          }
+          if (!confirm('Nhập dữ liệu sẽ thay thế toàn bộ dữ liệu hiện tại. Bạn có chắc chắn?')) {
+            return;
+          }
+          sanitizeState(data);
+          state = data;
+          rotation = 0;
+          applyRotation();
+          saveState();
+          renderAll();
+          drawWheel();
+          applyWheelScale();
+          applyDecorSetting();
+          toast('Nhập dữ liệu thành công');
+        } catch (err) {
+          console.error(err);
+          toast('Tệp JSON không hợp lệ', 'error');
+        }
+      };
+      reader.onerror = () => toast('Không đọc được tệp', 'error');
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+  }
+
+  /* ---------- Hành động phụ ---------- */
+
+  function resetWheel() {
+    const wheel = getActiveWheel();
+    let changed = false;
+    wheel.items.forEach(it => {
+      if (it.hidden) { it.hidden = false; changed = true; }
+    });
+
+    rotation = 0;
+    applyRotation();
+
+    if (changed) {
+      saveState();
+      drawWheel();
+      renderList();
+      updateItemCount();
+    }
+    closeResult();
+    toast(changed ? 'Đã đặt lại bánh xe và hiện lại các mục đã ẩn' : 'Đã đặt lại góc quay');
+  }
+
+  function toggleLastWinner() {
+    if (!lastWinnerId) {
+      toast('Chưa có mục nào được chọn');
+      return;
+    }
+    const wheel = getActiveWheel();
+    const item = wheel.items.find(i => i.id === lastWinnerId);
+    if (!item) {
+      toast('Mục này không còn tồn tại');
+      return;
+    }
+
+    item.hidden = !item.hidden;
+    saveState();
+    drawWheel();
+    renderList();
+    updateItemCount();
+    renderWheels();
+
+    toast(item.hidden ? 'Đã ẩn mục: ' + item.text : 'Đã hiện lại mục: ' + item.text);
+  }
+
+  function restoreAllHidden() {
+    const wheel = getActiveWheel();
+    let count = 0;
+    wheel.items.forEach(it => {
+      if (it.hidden) { it.hidden = false; count++; }
+    });
+
+    if (!count) {
+      toast('Không có mục nào bị ẩn');
+      return;
+    }
+
+    saveState();
+    drawWheel();
+    renderList();
+    updateItemCount();
+    renderWheels();
+    toast('Đã hiện lại ' + count + ' mục');
+  }
+
+  /* ==========================================================
+     T. MODAL HELPERS
+     ========================================================== */
+  function openModal(node) {
+    node.classList.add('open');
+    node.setAttribute('aria-hidden', 'false');
+  }
+  function closeModal(node) {
+    node.classList.remove('open');
+    node.setAttribute('aria-hidden', 'true');
+  }
+
+  /* ==========================================================
+     U. PHÍM TẮT
+     ========================================================== */
+  function bindShortcuts() {
+    document.addEventListener('keydown', e => {
+      /* Bỏ qua khi đang nhập liệu */
+      const t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) {
+        /* Riêng Escape trong textarea của modal hàng loạt */
+        if (e.key === 'Escape' && !el.bulkOverlay.classList.contains('open') === false) {
+          /* không làm gì */
+        }
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      const key = e.key.toLowerCase();
+
+      /* Space: quay */
+      if (e.code === 'Space' || key === ' ') {
+        e.preventDefault();
+        if (el.resultOverlay.classList.contains('open')) {
+          el.againBtn.click();
+        } else {
+          spin();
+        }
+        return;
+      }
+
+      /* R: đặt lại */
+      if (key === 'r') {
+        e.preventDefault();
+        resetWheel();
+        return;
+      }
+
+      /* E: chỉnh sửa danh sách */
+      if (key === 'e') {
+        e.preventDefault();
+        openTab('list');
+        requestAnimationFrame(() => {
+          const inp = el.itemList.querySelector('.item-input');
+          if (inp) { inp.focus(); inp.select(); }
+          else { el.addItemBtn.click(); }
+        });
+        return;
+      }
+
+      /* S: ẩn mục đã chọn */
+      if (key === 's') {
+        e.preventDefault();
+        toggleLastWinner();
+        return;
+      }
+
+      /* X: đóng thông báo kết quả */
+      if (key === 'x') {
+        e.preventDefault();
+        if (el.resultOverlay.classList.contains('open')) closeResult();
+        else if (el.bulkOverlay.classList.contains('open')) closeModal(el.bulkOverlay);
+        return;
+      }
+
+      /* F: toàn màn hình */
+      if (key === 'f') {
+        e.preventDefault();
+        toggleFullscreen();
+        return;
+      }
+    });
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      const p = document.documentElement.requestFullscreen &&
+                document.documentElement.requestFullscreen();
+      if (p && p.catch) p.catch(() => toast('Trình duyệt không cho phép toàn màn hình'));
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen();
+    }
+  }
+
+  /* ==========================================================
+     V. RESIZE & FONT READY
+     ========================================================== */
+  function bindResize() {
+    const onResize = () => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = null;
+        drawWheel();
+      });
+    };
+
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(onResize);
+      ro.observe(el.wheelBox);
+    }
+    window.addEventListener('resize', onResize);
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => drawWheel()).catch(() => {});
+    }
+    window.addEventListener('load', () => drawWheel());
+  }
+
+  /* ==========================================================
+     W. KHỞI TẠO
+     ========================================================== */
+  function init() {
+    cacheDom();
+
+    state = loadState();
+    sanitizeState(state);
+
+    bindTabs();
+    bindListEvents();
+    bindSettingsEvents();
+    bindMainEvents();
+    bindShortcuts();
+    buildColorPopover();
+    bindResize();
+
+    renderAll();
+    applyWheelScale();
+    applyDecorSetting();
+
+    rotation = 0;
+    applyRotation();
+
+    /* Vẽ bánh xe sau khi layout ổn định */
+    requestAnimationFrame(() => {
+      drawWheel();
+      requestAnimationFrame(drawWheel);
+    });
+
+    /* Lưu lần đầu */
+    saveState();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+</body>
+</html>
